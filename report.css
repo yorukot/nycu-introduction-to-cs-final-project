@@ -1,0 +1,75 @@
+/* Export with Pandoc's HTML5 writer (-f gfm -s --css=report.css).
+   In the browser print dialog, use A4, background graphics, and no browser headers. */
+:root {
+  --paper: #ffffff;
+  --type: #101010;
+  --muted: #4b4b4b;
+  --rule: #969696;
+  --fine-rule: #d1d1d1;
+  --panel: #f6f6f6;
+  --serif: Charter, Georgia, serif;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--type); }
+body { font: 10.8pt/1.38 var(--serif); }
+h1, h2 { font-family: Baskerville, Georgia, serif; font-weight: normal; }
+h1 { margin: 0 0 20pt; font-size: 34pt; line-height: 1.01; letter-spacing: -.6pt; text-wrap: balance; }
+.report-label { display: block; margin: 0 0 10pt; font: 700 8pt var(--sans); letter-spacing: 1.35pt; text-transform: uppercase; }
+.title-phrase { white-space: nowrap; }
+h2 { margin: 15pt 0 8pt; font-size: 23pt; line-height: 1.15; letter-spacing: -.3pt; }
+h3 { margin: 14pt 0 4pt; font: 650 11pt/1.25 var(--sans); }
+p { margin: 4pt 0 8pt; orphans: 2; widows: 2; }
+p, li, td { text-wrap: pretty; }
+table { width: 100%; border-collapse: collapse; margin: 8pt 0 10pt; font: 9.6pt/1.35 var(--sans); }
+th, td { text-align: left; vertical-align: top; padding: 5pt 7pt; }
+td { border-bottom: .45pt solid var(--fine-rule); }
+th { color: var(--type); background: #efefef; border-top: 1pt solid #555555; border-bottom: .55pt solid var(--rule); font-size: 8.6pt; }
+tr:last-child td { border-bottom-color: var(--rule); }
+h2[id^="0-"] + table td:first-child { width: 28%; }
+h2[id^="1-"] + p + table td:first-child { width: 15%; white-space: nowrap; }
+h2[id^="1-"] + p + table td:nth-child(2) { width: 39%; }
+h2[id^="4-"] + p + pre { font-size: 8pt; line-height: 1.16; padding: 6pt 10pt; }
+h2[id^="4-"] + p + pre + p + table { margin: 5pt 0 7pt; }
+h2[id^="4-"] + p + pre + p + table :is(th, td) { padding: 3pt 6pt; }
+h2[id^="6-"] + table td:first-child { width: 22%; }
+h2[id^="6-"] + table + table td:first-child { width: 21%; }
+h2[id^="6-"] + table + table td:nth-child(2) { width: 39%; }
+a { color: inherit; text-underline-offset: .15em; }
+code { font: .88em var(--mono); overflow-wrap: anywhere; }
+pre { margin: 8pt 0 10pt; padding: 8pt 10pt; border-top: .55pt solid var(--rule); border-bottom: .55pt solid var(--fine-rule); background: var(--panel); font: 8.4pt/1.27 var(--mono); white-space: pre-wrap; break-inside: avoid; }
+pre code { font: inherit; overflow-wrap: break-word; }
+ul { margin: 5pt 0 12pt; padding-left: 14pt; }
+li { margin: 3pt 0; padding-left: 2pt; }
+li::marker { color: #555555; font-size: .85em; }
+@page {
+  size: A4; margin: 20mm 18mm 19mm; background: #ffffff;
+  @top-left {
+    content: "NYCU   /   INTRODUCTION TO COMPUTERS AND PROGRAMMING";
+    color: #4b4b4b; font: 7.3pt "Helvetica Neue", Helvetica, sans-serif;
+    letter-spacing: .8pt; vertical-align: bottom; padding-bottom: 4mm;
+    border-bottom: .55pt solid #909090;
+  }
+  @top-right { content: ""; border-bottom: .55pt solid #909090; }
+  @bottom-left {
+    content: "Store Inventory and Multi-Batch Pricing System";
+    color: #4b4b4b; font: italic 8pt Charter, Georgia, serif;
+    vertical-align: top; padding-top: 3mm; border-top: .45pt solid #969696;
+  }
+  @bottom-right {
+    content: counter(page) "   /   " counter(pages);
+    color: #101010; font: 8pt Menlo, monospace;
+    vertical-align: top; padding-top: 3mm; border-top: .45pt solid #969696;
+  }
+}
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2[id^="2-"], h2[id^="3-"], h2[id^="4-"], h2[id^="5-"] { margin-top: 14pt; }
+  h2[id^="2-"], h2[id^="3-"], h2[id^="4-"], h2[id^="5-"] { break-before: page; }
+  tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+@media screen {
+  body { max-width: 210mm; margin: auto; padding: 12mm clamp(15px, 5vw, 20mm); }
+}

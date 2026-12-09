@@ -1,0 +1,11 @@
+/inventory
+/checker
+/inventory-san
+/inventory.exe
+/checker.exe
+/runs/
+/runs-san/
+*.o
+*.dSYM/
+__pycache__/
+.DS_Store
